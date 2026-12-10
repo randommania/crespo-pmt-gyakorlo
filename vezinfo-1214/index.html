@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PMT referens kurzus – gyakorló | Crespo.hu</title>
+<meta name="description" content="Interaktív feladatok a Vezinfó PMT referens kurzusához (2026. december 14–17.) – Dr. Crespo Zsuzsanna, Crespo.hu">
+<meta name="theme-color" content="#0D1A2E">
+<style>
+:root{--teal:#27A99A;--teal-d:#1B7F73;--navy:#0D1A2E;--navy2:#162038;--blue:#1B6B8A;--red:#DC2626;--amber:#F59E0B;--green:#16A34A;--body:#334155;--grey:#64748B;--line:#E2E8F0;--soft:#F8FAFC;--tbg:#E8F5F3}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Calibri,Carlito,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#F1F5F9;color:var(--body);font-size:17px;line-height:1.45}
+header{background:var(--navy);color:#fff;padding:18px 16px 14px;position:relative}
+header::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--teal)}
+.kick{font-size:11px;letter-spacing:2.5px;font-weight:700;color:var(--teal);text-transform:uppercase}
+header h1{font-size:23px;line-height:1.15;margin-top:6px}
+header p{color:#9FD9D1;font-size:14px;margin-top:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--navy2);display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;border:1px solid #2A3A55;background:transparent;color:#CBD5E1;border-radius:18px;padding:7px 13px;font:inherit;font-size:14px;font-weight:700}
+nav button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+section{display:none}section.on{display:block}
+h2{font-size:21px;color:var(--navy);margin:6px 0 4px}
+.lead{color:var(--grey);font-size:15px;margin-bottom:12px}
+.q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(13,26,46,.05)}
+.q .t{font-weight:700;color:var(--navy);margin-bottom:10px}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:13px;background:var(--teal);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-right:8px;font-weight:700}
+.opts{display:grid;gap:8px}.opts.two{grid-template-columns:1fr 1fr}
+.opt{border:1.5px solid #CBD5E1;background:#fff;border-radius:8px;padding:11px 12px;font:inherit;font-size:16px;text-align:left;color:var(--navy)}
+.opt.sel{border-color:var(--teal);background:var(--tbg)}
+.opt.right{border-color:var(--green);background:#F0FDF4}
+.opt.wrong{border-color:var(--red);background:#FEF2F2}
+.fb{display:none;margin-top:10px;border-radius:8px;padding:10px 12px;font-size:15px}
+.fb.show{display:block}.fb.ok{background:#F0FDF4;color:#166534}.fb.no{background:#FEF2F2;color:#991B1B}.fb.info{background:var(--tbg);color:#115E56}
+.score{background:var(--navy);color:#fff;border-radius:10px;padding:16px;text-align:center;margin:6px 0 14px}
+.score b{display:block;font-size:40px;color:var(--teal);line-height:1.1}
+.score span{color:#CBD5E1;font-size:15px}
+.cta{display:block;width:100%;text-align:center;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:10px;padding:15px;margin:12px 0;border:0}
+.cta.alt{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.note{font-size:13px;color:var(--grey)}
+.next{display:block;width:100%;margin-top:6px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:10px;background:#FFFBEB;color:#92400E;margin-bottom:6px}
+footer{text-align:center;color:var(--grey);font-size:13px;padding:10px 16px 30px}
+footer b{color:var(--teal)}
+.inp{display:block;width:100%;box-sizing:border-box;padding:10px 12px;margin:4px 0 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:16px;font-family:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="kick">Vezinfó · PMT referens kurzus</div>
+  <h1>Pmt. a gyakorlatban – gyakorló</h1>
+  <p>Dr. Crespo Zsuzsanna · 2026. december 14–17.</p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Az oldal nem gyűjt adatot: a válaszai csak az Ön telefonján maradnak.<br>Szakmai tájékoztató, nem minősül jogi tanácsadásnak.<br><b>CRESPO</b>.hu</footer>
+
+<script>
+const S = [
+ {id:'start', label:'Hol tart?', title:'Hol tart most az irodája?', lead:'Jelölje meg, ami igaz Önre. Nincs rossz válasz – a nap végére mindegyikhez kap teendőt.', type:'yn', items:[
+   'A kijelölt személyünket bejelentettük a NAV-nak (VPOP_KSZ17), és megvan az UJEGYKE-regisztráció.',
+   'Van saját belső szabályzatunk, és megvannak a régi verziói is.',
+   'A Pmt. 2026. november 16-i módosítása után elkezdtük a szabályzat felülvizsgálatát.',
+   'Minden cég ügyfelünknél a tulajdonosi láncot a természetes személyig feltártuk és dokumentáltuk.',
+   'Minden ügyfelünknél rögzítettük a kockázati besorolást és az indokát.'],
+   result:n=>`${n} / 5 igen. Mindegyik pont ellenőrzéskor bizonyítandó – a mai nap mindegyikhez ad teendőt.`},
+ {id:'ih', label:'Igaz vagy hamis', title:'Igaz vagy hamis?', lead:'Villámkör a délelőtt témáiból.', type:'mc', two:true, items:[
+   {t:'A KSZ17-et egyszer kell beküldeni, utána soha többé nincs vele dolgunk.', o:['Igaz','Hamis'], a:1, e:'Új kijelölt személy, módosítás és törlés esetén is újra be kell küldeni.'},
+   {t:'A NAV típusszabályzatát letöltöm, kitöltöm a cégadatokat, és kész a szabályzatom.', o:['Igaz','Hamis'], a:1, e:'A saját működésre kell szabni: kockázati kategóriák, eljárásrend, kijelölt személyek.'},
+   {t:'A kijelölt személy és a kijelölt felelős vezető ugyanazt jelenti.', o:['Igaz','Hamis'], a:1, e:'A kijelölt személyt KSZ17-en jelentjük be, a felelős vezetőt a belső szabályzat jelöli ki.'},
+   {t:'Az új szabályzat elkészítése után a régit nyugodtan törölhetem.', o:['Igaz','Hamis'], a:1, e:'Őrizzen meg minden verziót – az ellenőrzés a vizsgált időszakban hatályos szabályzatot kéri.'},
+   {t:'Jogszabályváltozás után a belső szabályzatot harminc napon belül felül kell vizsgálni.', o:['Igaz','Hamis'], a:0, e:'Pmt. 65. § (4): a változást követően harminc napon belül felül kell vizsgálni, és szükség esetén módosítani.'}]},
+ {id:'tt', label:'Ki a TT?', title:'Ki a tényleges tulajdonos?', lead:'Számoljon! A közvetett befolyást a Ptk. 8:2. § (4) szerint számoljuk.', type:'mc', items:[
+   {t:'X-nek 40%-a van a Holding Kft.-ben, a Holding Kft.-nek 50%-a az Ügyfél Kft.-ben. Mekkora X közvetett befolyása az Ügyfél Kft.-ben?', o:['20%','40%','50%'], a:0, e:'40% × 50% = 20%. Tulajdon alapján nem tényleges tulajdonos – de az irányítást és az új esetköröket is vizsgálni kell.'},
+   {t:'Y-nak 60%-a van a Holding Kft.-ben, a Holding Kft.-nek 30%-a az Ügyfél Kft.-ben. Mekkora Y befolyása?', o:['18%','30%','60%'], a:1, e:'50% feletti köztes befolyásnál nem szorzunk: a köztes cég teljes befolyása (30%) Y-é – Y tényleges tulajdonos.'},
+   {t:'Z tag üzletrésze 20%, de a társasági szerződés szerint az osztalék 35%-a illeti meg. Tényleges tulajdonos-e?', o:['Nem, mert 25% alatt van','Igen','Csak ha ügyvezető is'], a:1, e:'2026. június 29-től: aki legalább 25%-os kifizetésben részesülhet, tényleges tulajdonos. A TT-nyilatkozatot és a TTNY-adatot is felül kell vizsgálni.'},
+   {t:'A lánc egy külföldi cégnél folytatódik, és a feltárás nem vezet eredményre. Mi a teendő?', o:['A vezető tisztségviselőt rögzítjük TT-ként, és dokumentáljuk a feltárás menetét','Kihagyjuk a TT-t','Elég az ügyfél szóbeli nyilatkozata'], a:0, e:'A vezető tisztségviselő csak akkor TT, ha a feltárás dokumentáltan nem vezetett eredményre. Külföldi láncnál hiteles, friss okirat kell.'}]},
+ {id:'pfo', label:'25PFO', title:'A 25PFO-kérdőív', lead:'Mit tud a 2026. januári adatszolgáltatásról?', type:'mc', items:[
+   {t:'Mi volt a beküldési határidő?', o:['2026. január 31.','2026. február 28.','2026. június 30.'], a:1, e:'Az ONYA-felületen, 2026. február 28-i határidővel.'},
+   {t:'Hány kérdésből állt a szakmai elemzések szerint?', o:['19','52','101'], a:2, e:'A szakmai elemzések szerint 101 kérdésből.'},
+   {t:'Mit kér számon az ellenőr, ha a kérdőívben az ügyfelek többsége ALACSONY kockázatú?', o:['Semmit, ez a legbiztonságosabb kategória','Az alacsony besorolás indokát – dokumentummal','Csak a TTNY-lekérdezést'], a:1, e:'Az alacsony besorolásnak két együttes feltétele van, és bizonyítani kell. Az alacsony kevesebb munkát ígér, de ennél kell a legtöbbet bizonyítani.'}],
+   src:'Forrás: MKOE-elemzés (2026.01.29.), MTI Nemzeti Közleménytár (2026.02.27.); előadói tapasztalat.'},
+ {id:'eset', label:'Esetkártya', title:'Esetkártya: két tulajdonos, egy név a TTNY-ben', lead:'Új ügyfél: a cégnek két 50–50%-os tulajdonosa van, a TTNY-ben csak az egyikük szerepel.', type:'mc', items:[
+   {t:'Mi az első teendő?', o:['Elfogadjuk a TTNY-adatot','Az ügyfél TT-nyilatkozatával és okirattal tisztázzuk, ki a tényleges tulajdonos','Megtagadjuk a szerződést'], a:1, e:'A TTNY-adat nem pótolja az átvilágítást: a nyilatkozat és az okirat dönt, az eredményt (EGYEZŐ vagy ELTÉRŐ + dátum) az adatlapon rögzítjük.'},
+   {t:'Érdemi az eltérés. Meddig kell beküldeni a TTNYELT-et?', o:['5 munkanapon belül az észleléstől','30 napon belül','Az éves felülvizsgálatkor'], a:0, e:'Öt munkanap az eltérés észlelésétől. A beküldés dátumát az ügyfél-átvilágítási adatlapon fel kell tüntetni.'}]},
+ {id:'teszt', label:'Gyorsteszt', title:'Számok, amiket érdemes fejből tudni', lead:'A nap végén: mennyi maradt meg?', type:'mc', items:[
+   {t:'A TTNYELT (eltérésjelzés) határideje az észleléstől?', o:['5 munkanap','30 nap','Nincs határidő'], a:0},
+   {t:'Legfeljebb milyen régi lehet a jogi személy cégkivonata?', o:['30 nap','90 nap','1 év'], a:0},
+   {t:'Megőrzési idő az üzleti kapcsolat megszűnésétől?', o:['5 év','8 év','10 év'], a:1},
+   {t:'PEP visszatekintési időszak?', o:['6 hónap','1 év','5 év'], a:1},
+   {t:'Magas kockázatú ügyfél adatainak ellenőrzése?', o:['Évente','5 évente','Csak változáskor'], a:0, e:'Magas kockázatnál évente, alacsonynál legalább ötévente (Pmt. 12. § (2)).'},
+   {t:'Szankciós listás találat esetén mikor jelentünk?', o:['Haladéktalanul','30 napon belül','Az éves felülvizsgálatkor'], a:0, e:'Haladéktalanul, a VPOP_KIT17 nyomtatványon (2026. június 5-től ONYA-n).'},
+   {t:'Gyanús ügylet bejelentésének nyomtatványa 2026. június 5-től (ONYA)?', o:['NAV_PMT25','VPOP_KSZ17','AFADREG'], a:0, e:'NAV_PMT25 – ONYA-n, a régi VPOP_PMT17 utódja. Feltétel: UJEGYKE-regisztráció és rendben lévő KSZ17.'},
+   {t:'Meddig kell felülvizsgálni a szabályzatot a 2026. november 16-án hatályba lépett Pmt.-módosítás miatt?', o:['2026. december 16.','2026. december 31.','2027. június 30.'], a:0, e:'Pmt. 65. § (4): harminc napon belül – a november 16-i hatálybalépéstől számítva december 16.'}],
+   result:n=>`${n} / 8 helyes válasz.`},
+ {id:'onell', label:'19 kérdés', title:'19 kérdés – önellenőrzés', lead:'Válaszoljon úgy, ahogy ma dokumentummal bizonyítani tudná. Ha egy kérdés Önre nem vonatkozik, jelöljön igent.', type:'yn', items:[
+   'Belső szabályzat: megvan a hatályos és minden korábbi verzió?',
+   'Kockázati besorolás: minden ügyfélnél rögzített a kategória ÉS az indoklás?',
+   'Ügyfél és képviselő: a kötelező adatok rögzítve – a régi ügyfeleknél is pótolva?',
+   'Okiratok: másolat vagy lekérdezési eredmény megvan – vagy rögzítve, miért maradt el?',
+   'Tényleges tulajdonos: aláírt TT-nyilatkozat minden tényleges tulajdonosról?',
+   'PEP-nyilatkozat minden tényleges tulajdonosról?',
+   'PEP esetén rögzítve, a Pmt. 4. § (2) mely pontja szerinti közszereplő?',
+   'TT igazoló ellenőrzése: rögzítve, mikor és milyen okmányt mutattak be?',
+   'Kétség a TT-ről: a további intézkedések nyomon követhetők?',
+   'Üzleti kapcsolat: szerződés, kockázati szint, teljesítés, cél rögzítve?',
+   'Monitoring: a változások átvezetése és a figyelés írásos nyoma megvan?',
+   'Magas kockázatú ügyfeleknél évente dokumentált felülvizsgálat?',
+   'A szerződésben benne van az adatváltozás-bejelentési figyelemfelhívás?',
+   'Gyanújel esetén van bejelentés vagy mérlegelési feljegyzés?',
+   'Kijelölt személy: kijelölve, KSZ17-en bejelentve, és aktuális?',
+   'Kijelölték a foglalkoztatottak általi végrehajtásért felelős megfelelési vezetőt (Pmt. 63. § (5))?',
+   'Oktatás: megtartva, jelenléti ívvel, a legutóbbi jogszabályváltozással?',
+   'Nyilvántartás: visszakereshető, védett, a megőrzési idő után törölve?',
+   'Szűrőrendszer: EU és ENSZ szűrés írásban rögzítve, visszakereshetően?'],
+   result:n=> n>=17?`${n} / 19 igen – jó alapok, szúrópróbaszerűen nézze át a dossziékat.`: n>=12?`${n} / 19 igen – célzott pótlás szükséges. Kezdje a 30 napos tervvel (4. nap).`:`${n} / 19 igen – rendszerszintű hiány. Érdemes szakértői felülvizsgálatot kérni.`,
+   src:'A pontsávok a Crespo javaslatai, tájékoztató jellegűek.'},
+ {id:'kerdes', label:'Kérdése van?', title:'Kérdése van a saját irodájáról?', type:'info'}
+];
+
+const st = (()=>{try{return JSON.parse(localStorage.getItem('pmt-gyak-1214')||'{}')}catch(e){return{}}})();
+const save=()=>{try{localStorage.setItem('pmt-gyak-1214',JSON.stringify(st))}catch(e){}};
+const nav=document.getElementById('nav'), main=document.getElementById('main');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function render(){
+  nav.innerHTML=''; main.innerHTML='';
+  S.forEach((s,si)=>{
+    const b=document.createElement('button'); b.textContent=s.label; b.onclick=()=>show(s.id); b.id='nb-'+s.id; nav.appendChild(b);
+    const sec=document.createElement('section'); sec.id='s-'+s.id;
+    let h=`<h2>${s.title}</h2>${s.lead?`<p class="lead">${s.lead}</p>`:''}`;
+    if(s.type==='info'){
+      h+=`<p class="lead">A mai anyag diái a Vezinfótól érkeznek. Ha a saját irodájára vonatkozó kérdése van, írjon nekünk.</p>
+      <div class="q"><div class="t">E-mail</div>info@crespo.hu</div>
+      <a class="cta alt" href="https://crespo.hu" target="_blank" rel="noopener">crespo.hu</a>`;
+    } else {
+      s.items.forEach((it,i)=>{
+        const k=s.id+i, v=st[k];
+        if(s.type==='yn'){
+          h+=`<div class="q"><div class="t"><span class="n">${i+1}</span>${esc(it)}</div><div class="opts two">`+['Igen','Nem'].map((o,oi)=>`<button class="opt ${v===oi?'sel':''}" data-k="${k}" data-v="${oi}">${o}</button>`).join('')+`</div></div>`;
+        } else {
+          const answered=v!==undefined;
+          h+=`<div class="q"><div class="t"><span class="n">${i+1}</span>${esc(it.t)}</div><div class="opts ${s.two?'two':''}">`+it.o.map((o,oi)=>{let c=''; if(answered){ if(oi===it.a)c='right'; else if(oi===v)c='wrong';} return `<button class="opt ${c}" data-k="${k}" data-v="${oi}" ${answered?'disabled':''}>${esc(o)}</button>`}).join('')+`</div>`;
+          if(answered){const ok=v===it.a; h+=`<div class="fb show ${ok?'ok':'no'}"><b>${ok?'Helyes.':'Nem egészen.'}</b> ${it.e||('A helyes válasz: '+it.o[it.a]+'.')}</div>`;}
+          h+=`</div>`;
+        }
+      });
+      if(s.result){
+        const done=s.items.every((_,i)=>st[s.id+i]!==undefined);
+        if(done){const n=s.type==='yn'?s.items.filter((_,i)=>st[s.id+i]===0).length:s.items.filter((it,i)=>st[s.id+i]===it.a).length; h+=`<div class="score"><span>Eredmény</span><b>${n}</b><span>${s.result(n)}</span></div>`;}
+      }
+      if(s.src)h+=`<p class="note">${s.src}</p>`;
+      const nx=S[si+1]; if(nx)h+=`<button class="next" data-go="${nx.id}">Tovább: ${nx.label} →</button>`;
+    }
+    sec.innerHTML=h; main.appendChild(sec);
+  });
+  main.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+    const t=b.dataset.copy, done=()=>{b.textContent='Másolva ✓'; setTimeout(()=>b.textContent='Másolás',1500);};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,()=>{b.textContent=t;});}
+    else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+  });
+  main.querySelectorAll('.opt[data-k]').forEach(b=>b.onclick=()=>{st[b.dataset.k]=+b.dataset.v; save(); const cur=current; render(); show(cur,true);});
+  main.querySelectorAll('.next').forEach(b=>b.onclick=()=>show(b.dataset.go));
+}
+let current=(location.hash||'#start').slice(1);
+function show(id,keep){
+  if(!S.find(s=>s.id===id))id='start';
+  current=id;
+  document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id==='s-'+id));
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.id==='nb-'+id));
+  document.getElementById('nb-'+id).scrollIntoView({inline:'center',block:'nearest'});
+  if(!keep){history.replaceState(null,'','#'+id); window.scrollTo(0,0);}
+}
+const y0=()=>window.scrollY;
+render(); show(current,true);
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'start'));
+</script>
+</body>
+</html>
